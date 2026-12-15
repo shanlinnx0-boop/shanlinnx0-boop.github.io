@@ -1,0 +1,72 @@
+{
+  "G1": {
+    "name": "GE Vernova · Q3 2026 Form 10-Q",
+    "loc": "7, 14–16, 31–32 · cash, RPO & obligations",
+    "url": "https://www.gevernova.com/sites/default/files/gev_webcast_10q_10282026.pdf"
+  },
+  "G2": {
+    "name": "GE Vernova · Q3 2026 results",
+    "loc": "1–4, 9 · guidance, segments & capital allocation",
+    "url": "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf"
+  },
+  "G3": {
+    "name": "GE Vernova · 3 Dec 2026 conference",
+    "loc": "1–5 · 2027 expectations, factory ramp & buybacks",
+    "url": "https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf"
+  },
+  "G4": {
+    "name": "GE Vernova · Q2 2026 results",
+    "loc": "2 · prior guidance",
+    "url": "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_07222026.pdf"
+  },
+  "G5": {
+    "name": "GE Vernova · FY2025 results",
+    "loc": "Highlights & original 2028 outlook",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000012/gevpressrelease4q25.htm"
+  },
+  "G6": {
+    "name": "GE Vernova · Q3 call",
+    "loc": "Trench deal, FCF and working capital",
+    "url": "https://www.gevernova.com/sites/default/files/gev_webcast_transcript_10282026.pdf"
+  },
+  "P1": {
+    "name": "Nasdaq · GEV",
+    "loc": "14 Dec 2026 close in USD",
+    "url": "https://api.nasdaq.com/api/quote/GEV/historical?assetclass=stocks&fromdate=2026-12-10&todate=2026-12-14&limit=5"
+  },
+  "M1": {
+    "name": "Microsoft · FY27 Q1 Form 10-Q",
+    "loc": "September quarter · cash flows & operations",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+  },
+  "V1": {
+    "name": "Vertiv · Q3 2026 Form 10-Q",
+    "loc": "Cash flows, deferred revenue & operations",
+    "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm"
+  },
+  "C1": {
+    "name": "Circle · Q3 2026 results",
+    "loc": "Key metrics & statement of operations",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000309/finalq3epr-110326.htm"
+  },
+  "C2": {
+    "name": "Coinbase · Q3 2026 earnings",
+    "loc": "Subscription and services · USDC balances",
+    "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000121/q326earningsdeck_vsec.htm"
+  },
+  "C3": {
+    "name": "Visa · FY26 Form 10-K",
+    "loc": "Item 1 · stablecoins and income statement",
+    "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+  },
+  "C4": {
+    "name": "Circle · Q3 2026 Form 10-Q",
+    "loc": "Statements of operations",
+    "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm"
+  },
+  "G7": {
+    "name": "GE Vernova · SEC filing",
+    "loc": "EDGAR · XBRL counterpart of G1",
+    "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm"
+  }
+}
