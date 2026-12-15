@@ -11,7 +11,7 @@
   },
   "G3": {
     "name": "GE Vernova · 3 Dec 2026 conference",
-    "loc": "1–5 · 2027 expectations, factory ramp & buybacks",
+    "loc": "pp3, 5, 8 · Ohio, shipments, service contracts",
     "url": "https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf"
   },
   "G4": {
@@ -26,7 +26,7 @@
   },
   "G6": {
     "name": "GE Vernova · Q3 call",
-    "loc": "Trench deal, FCF and working capital",
+    "loc": "p8 · HA service economics, first 20 years",
     "url": "https://www.gevernova.com/sites/default/files/gev_webcast_transcript_10282026.pdf"
   },
   "P1": {
@@ -61,12 +61,17 @@
   },
   "C4": {
     "name": "Circle · Q3 2026 Form 10-Q",
-    "loc": "Statements of operations",
+    "loc": "Operations & MD&A · Distribution costs / Coinbase",
     "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm"
   },
   "G7": {
     "name": "GE Vernova · SEC filing",
     "loc": "EDGAR · XBRL counterpart of G1",
     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm"
+  },
+  "G8": {
+    "name": "GE Vernova · Q3 slides",
+    "loc": "pp29–30 · Power mix and quarterly history",
+    "url": "https://www.gevernova.com/news/sites/default/files/2026-10/gev_webcast_presentation_10282026.pdf"
   }
 }

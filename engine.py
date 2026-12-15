@@ -12,6 +12,7 @@ def verify():
     for f in facts:
         assert f['accn'].replace('-','') in sources[f['source']]['url']
 def lookup(t,k,p,naive=False):
+    if t=='CRCL' and k=='sales':raise LookupError('Specify gross, other or reserve')
     year='20'+p[:2]
     start={'Q':year+'-07-01','Y':year+'-01-01','S':None}[p[2]]
     matches=[r for r in facts if r['ticker']==t and r['metric']==k and
@@ -20,7 +21,7 @@ def lookup(t,k,p,naive=False):
     if not matches or (not naive and len(matches)!=1):raise LookupError((t,k,p))
     return matches[-1]['val']/1e6,matches[-1]['source']
 rules={'fcf':{'cfo':1,'capex':-1},'wc':{'ar':-1,'inv':-1,'ca':-1,'ap':1,'adv':1},
-       'pre_wc':{'fcf':1,'wc':-1},'less_adv':{'fcf':1,'adv':-1},'reserve':{'gross':1,'sales':-1}}
+       'pre_wc':{'fcf':1,'wc':-1},'less_adv':{'fcf':1,'adv':-1},'reserve':{'gross':1,'other':-1}}
 def query(t,k,p,naive=False):
     if k not in rules:return lookup(t,k,p,naive)
     if (k=='reserve' and t!='CRCL') or (k in ('wc','pre_wc') and t!='GEV'): raise LookupError(k)
@@ -37,7 +38,7 @@ def run_eval(responses=None):
             if naive and responses is not None:
                 ans=responses.get(str(n),{})
                 v,source=ans.get('value','missing'),ans.get('source')
-            ok=(gold is None and v is None) or (gold is not None and source==ref and isinstance(v,(float,int)) and math.isclose(gold,v,abs_tol=1e-5))
+            ok=(gold is None and v is None and source is None) or (gold is not None and source==ref and isinstance(v,(float,int)) and math.isclose(gold,v,rel_tol=0,abs_tol=1e-5))
             scores.extend([v,source,ok])
         rows.append([n,t,k,p,gold,ref]+scores)
     print('Exact value & filing, or correct abstention:',sum(r[8] for r in rows),'control /',sum(r[11] for r in rows),'scoped /',len(rows),'total')

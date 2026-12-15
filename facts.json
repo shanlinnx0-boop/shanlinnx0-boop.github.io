@@ -830,7 +830,7 @@
   {
     "ticker": "CRCL",
     "source": "C4",
-    "metric": "sales",
+    "metric": "other",
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
     "unit": "USD",
     "start": "2025-01-01",
@@ -845,7 +845,7 @@
   {
     "ticker": "CRCL",
     "source": "C4",
-    "metric": "sales",
+    "metric": "other",
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
     "unit": "USD",
     "start": "2025-07-01",
@@ -861,7 +861,7 @@
   {
     "ticker": "CRCL",
     "source": "C4",
-    "metric": "sales",
+    "metric": "other",
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
     "unit": "USD",
     "start": "2026-01-01",
@@ -876,7 +876,7 @@
   {
     "ticker": "CRCL",
     "source": "C4",
-    "metric": "sales",
+    "metric": "other",
     "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
     "unit": "USD",
     "start": "2026-07-01",

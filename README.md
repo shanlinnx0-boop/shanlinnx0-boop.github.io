@@ -23,6 +23,9 @@ From the folder containing engine.py run
     python3 model.py
     python3 -c "from model import duration; print([(n,round(duration(n),2)) for n in [3,5,10,26,27]])"
     python3 engine.py journal
+    python3 challenge.py
+
+The first version returned $207.264m for CRCL sales even though that line excludes reserve income. The new test rejects this ambiguous request and reconciles three named lines. It also checks missing, duplicate and wrong-unit observations. These are designed failure cases. The original 26 checks are unchanged.
 
 The first command checks the source snapshot, balance sheet inputs and price inversion, then rewrites the evaluation CSV. The model values the business as of year-end 2026 using $703.58 on 14 December as the comparison. September shares and cash are rolled forward with explicit estimates. Compare the results to Readout and Duration in GEV.xlsx.
 
@@ -42,7 +45,7 @@ Each question uses a specific issuer, metric and reporting window. 26Q is July�
 
 For a separate model comparison, supply only questions.json, facts.json and the following instructions to a fresh session, never the answer file or bundled project.
 
-> Use only the supplied facts. Return a JSON object keyed by string question ID with value and source fields. Use null for both if missing or ambiguous. Use millions of USD or millions of shares. Q = July–September, Y = January–September, S = September 30 instant, with the two-digit year prefix. Match metric aliases and use the packet's source ID. fcf = cfo − capex. wc = adv + ap − ar − inv − ca. pre_wc = fcf − wc. less_adv = fcf − adv. CRCL reserve = gross − sales. Do not infer missing periods.
+> Use only the supplied facts. Return a JSON object keyed by string question ID with value and source fields. Use null for both if missing or ambiguous. Use millions of USD or millions of shares. Q = July–September, Y = January–September, S = September 30 instant, with the two-digit year prefix. Match metric aliases and use the packet's source ID. fcf = cfo − capex. wc = adv + ap − ar − inv − ca. pre_wc = fcf − wc. less_adv = fcf − adv. CRCL reserve = gross − other. Do not infer missing periods.
 
 Save the object as answers.json and run `python3 engine.py score --answers answers.json`. Record the model version, settings, source packet version, elapsed time and cost alongside external.csv. Never upload private research notes. The control column then holds the supplied model's answers.
 
