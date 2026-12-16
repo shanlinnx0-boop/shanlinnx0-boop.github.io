@@ -2,12 +2,12 @@
 
 [Open the interactive research site](https://shanlinnx0-boop.github.io/) · [LinkedIn](https://www.linkedin.com/in/shanlinn-x-706188135/)
 
-How much pricing power survives a capacity expansion? My first case compares Microsoft’s capital spending with supplier financing at GE Vernova and Vertiv. The second follows money through Circle, Coinbase and Visa.
+How much pricing power survives a rise in customer funding costs? My GE Vernova case separates the timing of advances from the value of future contracts. [Test six scenarios in Variant](https://shanlinnx0-boop.github.io/variant.html#bridge). The second follows money through Circle, Coinbase and Visa.
 
-- [GE Vernova investment memo](GEV.pdf) and [editable reverse DCF](GEV.xlsx)
+- [GE Vernova — How durable is scarcity when the customer’s cost of capital rises?](https://shanlinnx0-boop.github.io/gev.html) · [Valuation appendix](GEV.pdf) and [editable reverse DCF](GEV.xlsx)
 - [The onchain dollar stack](Onchain.pdf)
 - [Download the complete Variant workflow](variant-source.zip) or [inspect the evidence checks](engine.py)
-- [View the open forecasts](forecast.json) and [run the evaluation](results.csv)
+- [Read the decision rules](https://shanlinnx0-boop.github.io/gev.html#change) and [run the evaluation](results.csv)
 
 To reproduce locally, open index.html or run the Python commands in the repository root. No dependencies are needed.
 
@@ -55,6 +55,6 @@ Read the six workflow modules in skills/SKILL.md in the downloadable source pack
 
     python3 engine.py journal --note "State the new evidence, parameter change and what would disprove it" --ref "https://www.gevernova.com/investors"
 
-This appends a timestamped local record with the prior timestamp, input snapshot and base value. Keep personal entries out of public releases. The website journal is a separate local scoring sandbox with JSON export. Its Brier score is the mean squared difference between a resolved binary outcome and its stated probability. It excludes pending forecasts. The website is a static snapshot. Local CLI changes do not automatically republish the case.
+This appends a timestamped local record with the prior timestamp, input snapshot and base value. Keep personal entries out of public releases. The public case shows decision rules. Browser sandbox records remain local unless exported. The website is a static snapshot. Local CLI changes do not automatically republish the case.
 
 AI helped draft and implement this project. The published code uses deterministic calculations. Judging the reliability of a forecast and making an investment decision remain human responsibilities.

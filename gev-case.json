@@ -15,24 +15,24 @@
     ],
     "blind": [
       {
-        "layer": "需求",
-        "metric": "合约合计（GW）",
+        "layer": "\u9700\u6c42",
+        "metric": "\u5408\u7ea6\u5408\u8ba1\uff08GW\uff09",
         "prior": 116,
         "result": 122,
         "rule": ">",
         "passed": true
       },
       {
-        "layer": "供给与订单",
-        "metric": "正式订单（GW）",
+        "layer": "\u4f9b\u7ed9\u4e0e\u8ba2\u5355",
+        "metric": "\u6b63\u5f0f\u8ba2\u5355\uff08GW\uff09",
         "prior": 53,
         "result": 64,
         "rule": ">",
         "passed": true
       },
       {
-        "layer": "盈利",
-        "metric": "Power EBITDA 利润率（%）",
+        "layer": "\u76c8\u5229",
+        "metric": "Power EBITDA \u5229\u6da6\u7387\uff08%\uff09",
         "prior": 18.8,
         "result": 21.4,
         "rule": ">",
@@ -62,53 +62,24 @@
   "prices": "Unadjusted close; no dividends, fees or taxes",
   "sources": {
     "G4": {
-      "name": "GE Vernova · Q2 2026 results",
-      "loc": "2 · prior guidance",
+      "name": "GE Vernova \u00b7 Q2 2026 results",
+      "loc": "2 \u00b7 prior guidance",
       "url": "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_07222026.pdf"
     },
     "G2": {
-      "name": "GE Vernova · Q3 2026 results",
-      "loc": "1–4, 9 · guidance, segments & capital allocation",
+      "name": "GE Vernova \u00b7 Q3 2026 results",
+      "loc": "1\u20134, 9 \u00b7 guidance, segments & capital allocation",
       "url": "https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_10282026.pdf"
     },
     "G6": {
-      "name": "GE Vernova · Q3 call",
-      "loc": "p8 · HA service economics, first 20 years",
+      "name": "GE Vernova \u00b7 Q3 call",
+      "loc": "p8 \u00b7 HA service economics, first 20 years",
       "url": "https://www.gevernova.com/sites/default/files/gev_webcast_transcript_10282026.pdf"
     },
     "P1": {
-      "name": "Nasdaq · GEV",
+      "name": "Nasdaq \u00b7 GEV",
       "loc": "14 Dec 2026 close in USD",
       "url": "https://api.nasdaq.com/api/quote/GEV/historical?assetclass=stocks&fromdate=2026-12-10&todate=2026-12-14&limit=5"
     }
-  },
-  "future_forecasts": [
-    {
-      "id": "GEV-01",
-      "date": "2026-12-15",
-      "event": "FY26 gas equipment backlog plus reservations ≥130 GW",
-      "probability": 0.8,
-      "review": "FY26 results",
-      "basis": "122 GW in Q3. Q4 new contracts expected at 15–20 GW. Shipments matter.",
-      "ref": "G2 / G3"
-    },
-    {
-      "id": "GEV-02",
-      "date": "2026-12-15",
-      "event": "FY27 company FCF exceeds adjusted EBITDA",
-      "probability": 0.6,
-      "review": "FY27 results",
-      "basis": "Down payments may continue. Check definition changes and Trench scope.",
-      "ref": "G3"
-    },
-    {
-      "id": "GEV-03",
-      "date": "2026-12-15",
-      "event": "FY27 firm gas equipment backlog ≥90 GW excluding slots",
-      "probability": 0.65,
-      "review": "FY27 results",
-      "basis": "64 GW in Q3. Conversion needs to outpace shipments.",
-      "ref": "G2 / G3"
-    }
-  ]
+  }
 }
