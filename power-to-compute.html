@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power to Compute | Shanlinn Xiao</title>
+<meta name="description" content="Is it worth paying $50/MWh more to open a GPU cluster sooner? A 1,024-GPU case study with an interactive cash flow model.">
+<link rel="canonical" href="https://shanlinnx0-boop.github.io/power-to-compute.html">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:15px}
+:root{--ink:#102e31;--slate:#496265;--rule:#ccd9d3;--teal:#006858;--rust:#a94025;--foam:#e6efe9;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--ser:Georgia,'Times New Roman',serif}
+body{margin:0;background:#faf9f5;color:var(--ink);font:17px/1.55 Arial,sans-serif}
+main,nav,footer{width:min(90%,850px);margin:auto}nav,footer,.strap,.folio,.tools,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav,footer{padding:22px 0;flex-wrap:wrap;font-size:15px}nav{border-bottom:1px solid var(--rule)}nav a:first-child{font:bold 22px var(--ser);color:var(--ink);text-decoration:none}
+a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--rust)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #cf7b27}
+.page,#model{padding:54px 0;border-bottom:1px solid var(--rule)}
+.strap,.tag,.folio,.label{font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em;color:var(--teal)}
+.strap,.folio{display:none}.label{margin:26px 0 10px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--ser);font-weight:400;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(43px,8vw,80px);margin:18px 0 10px}h2{font-size:clamp(36px,5vw,54px);margin:14px 0 22px}h3{font-size:27px;margin:24px 0 7px}p{margin:10px 0}.lead{font:clamp(23px,3.8vw,32px)/1.22 var(--ser);letter-spacing:-.012em;margin:0 0 19px;color:var(--teal)}
+.note,small,.refs{font-size:14px;line-height:1.45;color:var(--slate)}.by{font-size:15px;color:var(--slate);margin:15px 0 24px}
+.focus{background:var(--foam);border-left:4px solid var(--teal);padding:16px 20px;margin:21px 0 12px}.focus p{margin:0}.focus b{color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;border-block:1px solid var(--rule);padding:20px 0;margin:22px 0}
+.stats div+div{border-left:1px solid var(--rule);padding-left:20px}.stats strong{display:block;font:normal clamp(31px,5vw,46px)/1.08 var(--ser);color:var(--teal);letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--slate);display:block;margin-top:6px;line-height:1.32}
+.bar{margin:12px 0;font-size:15px;line-height:1.25}.bar span{flex:0 0 38%}.bar b{width:85px;text-align:right;font-variant-numeric:tabular-nums}
+.track{flex:1;background:#e1e8e4;height:15px}.track i{display:block;height:100%;background:var(--teal)}.hot i{background:var(--rust)}.hot b,.neg{color:var(--rust)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.34;font-variant-numeric:tabular-nums;margin:12px 0 11px}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:9px 6px}td:first-child,th:first-child{text-align:left;padding-left:3px}td:last-child,th:last-child{padding-right:3px}
+th{font-weight:600;color:var(--teal);border-top:1.5px solid var(--teal)}.left td:nth-child(2),.left th:nth-child(2){text-align:left}.sum{background:var(--foam);font-weight:bold}.left td:first-child{width:27%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}.split p{margin-bottom:0}sup a{text-decoration:none}sup{line-height:0;font:600 12px var(--mono);vertical-align:super}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:10px 0}.refs a{text-decoration-thickness:1px}
+.tools{flex-wrap:wrap;justify-content:flex-start;margin:16px 0}
+button,.btn{border:1px solid var(--teal);color:var(--teal);background:transparent;font:600 14px Arial,sans-serif;padding:11px 15px;border-radius:3px;cursor:pointer;text-decoration:none}button:hover,.btn{background:var(--teal);color:white}.btn:hover{background:var(--ink);color:white}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin:24px 0}label{display:block;font-size:15px;font-weight:600}output{float:right;color:var(--teal)}input{width:100%;accent-color:var(--teal);margin:8px 0 0}
+@media screen and (max-width:650px){
+body{font-size:16px}.page,#model{padding:34px 0}.split,.refs,form{grid-template-columns:1fr;gap:5px}form{gap:14px}.bar{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px}.track{grid-row:2;grid-column:1/-1;height:10px}.stats{gap:8px}.stats div+div{padding-left:8px}.stats strong{font-size:clamp(21px,6vw,30px)}.stats span{font-size:12px}.tag,.label{font-size:11px}.focus{padding:13px}table{font-size:clamp(11px,3.1vw,14px)}td,th{padding:8px 2px;overflow-wrap:anywhere}.left td:first-child{width:26%}.left td:nth-child(2){width:47%}.tools{gap:7px}.tools>*{font-size:13px;padding:9px}.by{font-size:14px}.lead{font-size:23px}nav{font-size:14px}nav a:first-child{font-size:19px}}
+@page{size:letter;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white;font:15.5px/1.4 Arial,sans-serif}main{width:100%}nav,footer,#model,.web{display:none}
+.page{position:relative;break-after:page;page-break-after:always;padding:45px 60px 70px;min-height:1055px;border:none}.page:last-of-type{break-after:auto}
+.strap,.folio{display:flex;justify-content:space-between}.strap{border-bottom:1px solid var(--teal);padding-bottom:11px;margin-bottom:26px}.folio{position:absolute;bottom:32px;border-top:1px solid var(--rule);padding-top:10px;left:60px;right:60px;font-size:11px;color:var(--slate)}
+.tag,.label,.strap{font-size:12px}.label{margin:19px 0 9px}h1{font-size:67px;margin:16px 0 7px}h2{font-size:42px;margin:12px 0 16px}h3{font-size:24px;margin:18px 0 7px}.lead{font-size:26px}.stats{padding:16px 0;margin:18px 0}.stats strong{font-size:39px}.stats span,.note,.refs{font-size:13px}.by{margin:14px 0 19px;font-size:14px}.bar{margin:10px 0}.focus{margin:17px 0 12px;padding:14px 18px}p{margin:9px 0}td,th{padding:7px 6px}table{font-size:14.5px}.folio a{text-decoration:none}.refs{gap:5px 10px}
+}
+</style></head><body>
+<nav><a href="./#selected">Shanlinn Xiao</a><a href="./#selected">All research</a><a href="#model">Model ↓</a><a href="Power-to-Compute.pdf">PDF ↗</a></nav>
+<main>
+<article>
+<section class="page"><div class="strap"><span>Shanlinn Xiao</span><span>Power to Compute &nbsp; / &nbsp; 18 Dec 2026</span></div><div class="strap"><span>Shanlinn Xiao</span><span>Power to Compute &nbsp; / &nbsp; 18 Dec 2026</span></div><div class="strap"><span>Shanlinn Xiao</span><span>Power to Compute &nbsp; / &nbsp; 18 Dec 2026</span></div><div class="strap"><span>Shanlinn Xiao</span><span>Power to Compute &nbsp; / &nbsp; 18 Dec 2026</span></div><div class="strap"><span>Shanlinn Xiao</span><span>Power to Compute &nbsp; / &nbsp; 18 Dec 2026</span></div>
+<div class="tag">AI infrastructure &nbsp; / &nbsp; Project economics</div>
+<h1>Power to Compute</h1>
+<p class="lead">How much is an earlier start worth to a GPU operator?</p>
+<div class="by">Shanlinn Xiao &nbsp; · &nbsp; 18 December 2026 &nbsp; · &nbsp; Independent research</div>
+<p>Two sites can host the same 1,024 NVIDIA B200 GPUs. One offers power at $115/MWh and can start billing today. The other offers $65/MWh but may need another quarter for customer sign-off. Which site would I choose?</p>
+<p><strong>I would take the expensive site if both contracts expire on the same date and the cheaper site is likely to slip by a quarter.</strong> With a 90-day delay at the cheaper site, the early start adds $5.27 million of project value after paying the higher tariff for four years. If the customer moves the entire contract with the delay, I would revisit that choice.</p>
+<div class="stats"><div><strong>$8.29m</strong><span>Year-one cash lost to a 90-day delay</span></div><div><strong>$0.70m</strong><span>Year-one cost of another $50/MWh</span></div><div><strong>26 days</strong><span>Delay that offsets four years of cheaper power¹</span></div></div>
+<div class="label">01 &nbsp; / &nbsp; Year-one cash at risk &nbsp; · &nbsp; USD millions</div>
+<div class="bar hot"><span>Acceptance slips 90 days</span><div class="track"><i style="width:100%"></i></div><b>−$8.29</b></div>
+<div class="bar"><span>Hourly rate falls 20%</span><div class="track"><i style="width:83.31%"></i></div><b>−$6.91</b></div>
+<div class="bar"><span>Billable share falls to 60%</span><div class="track"><i style="width:59.51%"></i></div><b>−$4.93</b></div>
+<div class="bar"><span>Tariff rises to $115/MWh</span><div class="track"><i style="width:8.45%"></i></div><b>−$0.70</b></div>
+<div class="bar"><span>Loan rate rises to 12%</span><div class="track"><i style="width:8.38%"></i></div><b>−$0.69</b></div>
+<p class="note">Each shock changes one input. Cash is measured after debt service over the first 365 days from planned launch. The base case generates $17.56m after debt service.</p>
+<div class="focus"><p><b>The first document I would request is the acceptance schedule.</b> A utility can energize a building months before a customer has to pay. I want to see the test that starts billing, the expiry date and who pays when the two dates move apart.</p></div>
+<p class="note">¹ Four-year unlevered NPV at 12% with a fixed end date. The comparison assumes identical equipment, customer demand and site costs apart from the tariff and start date. All project figures are illustrative.</p>
+<div class="web tools"><a class="btn" href="#model">Test the assumptions ↓</a><a href="Power-to-Compute.pdf">Read the five-page PDF</a></div>
+<div class="folio"><a href="https://shanlinnx0-boop.github.io/power-to-compute.html#model">Interactive financial model ↗</a><span>Independent research &nbsp; / &nbsp; 01 of 05</span></div></section>
+<section class="page">
+<div class="tag">02 &nbsp; / &nbsp; Operating model</div>
+<h2>Billable hours and busy hours</h2>
+<p>A customer can reserve a cluster overnight and leave it idle. The operator may still send an invoice. A commissioning team can also run every GPU at full load before the customer owes a dollar. I model the invoice and the meter separately.</p>
+<div class="split"><div><h3>The invoice</h3><p>1,024 GPUs × 8,760 hours × 70% billable share gives <strong>6,279,168 paid GPU-hours</strong>. At $5.50 per hour the operator collects $34.54m, assuming immediate payment.</p></div>
+<div><h3>The meter</h3><p>Each GPU is allocated 1.55 kW of IT load when busy and 0.55 kW at idle. At 70% busy time and 1.25 power usage effectiveness (PUE), the facility averages <strong>1.60 MW</strong>.</p></div></div>
+<div class="label">Year one &nbsp; / &nbsp; On time at $65 per MWh</div>
+<table class="left"><thead><tr><th>Cash item</th><th>Calculation</th><th>USD m</th></tr></thead><tbody>
+<tr><td>Rental revenue</td><td>6,279,168 paid hours × $5.50</td><td>34.54</td></tr>
+<tr><td>Power</td><td>14,016 MWh × $65</td><td>−0.91</td></tr>
+<tr><td>Other cash costs</td><td>1,024 × $5,500 per year</td><td>−5.63</td></tr>
+<tr class="sum"><td>Pre-debt cash</td><td>Revenue less operating costs</td><td>27.99</td></tr>
+<tr><td>Debt service</td><td>$33.792m borrowed at 9% over four years</td><td>−10.43</td></tr>
+<tr class="sum"><td>Post-debt cash</td><td>Before taxes and reinvestment</td><td>17.56</td></tr></tbody></table>
+<p class="note">The $56.32m initial outlay covers installed equipment at $55,000 per GPU in leased space. Equity funds 40%. Annual fixed costs include site rent, networking, staff and support. Rounding can affect totals.</p>
+<h3>What one point of utilization buys</h3>
+<p>One percentage point of additional billable time earns <strong>$493,363</strong> per year at unchanged physical load. A point of additional busy time costs <strong>$7,288</strong> in power at unchanged billing. A utilization chart alone leaves the direction of the cash flow change ambiguous.</p>
+<div class="focus"><p><b>Two ways to cover the annual loan payment.</b> At 70% billable time, the operator needs $2.70 per paid GPU-hour to cover cash costs and debt service. At $5.50, it needs 34.4% billable time. Both calculations hold busy time at 70%.</p></div>
+<p class="note">Hardware check [1] &nbsp; The model allocates 12.4 kW of busy IT load per eight GPUs, including shared IT. NVIDIA specifies up to 14.3 kW for a DGX B200 system. The model uses an assumed operating load. Facility overhead enters once through PUE.</p>
+<div class="folio"><a href="https://shanlinnx0-boop.github.io/power-to-compute.html#model">Interactive financial model ↗</a><span>Independent research &nbsp; / &nbsp; 02 of 05</span></div></section>
+<section class="page">
+<div class="tag">03 &nbsp; / &nbsp; Site selection</div>
+<h2>Put a price on the start date</h2>
+<p>At the cheaper site each operating day generates $94,618 of sales and consumes $2,496 of electricity. The resulting $92,122 of daily contribution is what the operator gives up while it waits for acceptance. The lease and the loan have already started.</p>
+<div class="label">Inside the 90-day gap &nbsp; / &nbsp; Year-one bridge</div>
+<table class="left"><thead><tr><th>Change</th><th>Driver</th><th>USD</th></tr></thead><tbody>
+<tr><td>Foregone sales</td><td>1,024 × 24 × 90 × 70% × $5.50</td><td>−8,515,584</td></tr>
+<tr><td>Power saved</td><td>1.60 MW × 24 × 90 × $65</td><td>+224,640</td></tr>
+<tr class="sum"><td>Cash impact</td><td>Fixed costs and debt service continue</td><td>−8,290,944</td></tr>
+<tr><td>Higher tariff alone</td><td>14,016 MWh × $50 for a full year</td><td>−700,800</td></tr>
+</tbody></table>
+<p>In year one, the delay costs <strong>11.8 times</strong> the tariff increase. Just 7.6 days of slippage consume one year of power savings. But the utility charges the premium every year. Comparing both sites over four years changes the trade.</p>
+<div class="label">Four-year project NPV &nbsp; / &nbsp; 12% discount rate</div>
+<table><thead><tr><th>Site and contract terms</th><th>First billing</th><th>NPV</th></tr></thead><tbody>
+<tr><td>$65/MWh reference</td><td>On time</td><td>$9.28m</td></tr>
+<tr><td>$115/MWh, certain start</td><td>On time</td><td>$7.15m</td></tr>
+<tr><td>$65/MWh, fixed expiry</td><td>90 days late</td><td>$1.88m</td></tr>
+<tr><td>$65/MWh, full operating term preserved</td><td>90 days late</td><td>$7.47m</td></tr>
+</tbody></table>
+<p class="note">Fixed expiry removes 90 days of first-year contribution. The preserved-term case shifts all four annual operating cash flows by 90 days, including rent and price resets. Capex stays at day zero. This optimistic case assumes no carrying costs during the wait and four full service years.</p>
+<h3>How certain is the delay?</h3>
+<p>If the cheaper site either opens on time or slips 90 days with fixed expiry, the expected loss is the probability of delay multiplied by $7.40m. Paying the premium costs $2.13m in present value. I would buy the earlier start above a <strong>28.8% probability</strong> of the full delay.</p>
+<div class="focus"><p><b>The terms can reverse the decision.</b> With the entire operating term preserved, the cheaper site wins by $0.32m. Even modest rent during the wait could erase that advantage. I would negotiate the lease start alongside customer acceptance.</p></div>
+<div class="folio"><a href="https://shanlinnx0-boop.github.io/power-to-compute.html#model">Interactive financial model ↗</a><span>Independent research &nbsp; / &nbsp; 03 of 05</span></div></section>
+<section class="page">
+<div class="tag">04 &nbsp; / &nbsp; Capital recovery</div>
+<h2>What will the next tenant pay?</h2>
+<p>A new GPU generation can lower a customer's cost per token while the old fleet still works. I test that risk through the realized hourly rate. The base case cuts the rate 15% each year from year two, with billable and busy time held at 70%.</p>
+<div class="label">On-time launch &nbsp; / &nbsp; $65 per MWh &nbsp; / &nbsp; USD m except rates and ratios</div>
+<table><thead><tr><th>Operating year</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th></tr></thead><tbody>
+<tr><td>Rate per paid hour</td><td>$5.50</td><td>$4.68</td><td>$3.97</td><td>$3.38</td></tr>
+<tr><td>Rental revenue</td><td>34.54</td><td>29.36</td><td>24.95</td><td>21.21</td></tr>
+<tr><td>Pre-debt cash</td><td>27.99</td><td>22.81</td><td>18.41</td><td>14.67</td></tr>
+<tr><td>Debt service</td><td>10.43</td><td>10.43</td><td>10.43</td><td>10.43</td></tr>
+<tr class="sum"><td>Post-debt cash</td><td>17.56</td><td>12.38</td><td>7.98</td><td>4.24</td></tr>
+<tr><td>Cash coverage</td><td>2.68×</td><td>2.19×</td><td>1.76×</td><td>1.41×</td></tr>
+</tbody></table>
+<p>At $55,000 of invested capital per GPU, the project earns a <strong>20.6% unlevered IRR</strong>. Simple payback takes 2.30 years assuming even intra-year cash generation. Recovering capital at a 12% hurdle requires a starting rate of <strong>$4.90</strong>, well above the $2.70 first-year debt-service threshold.</p>
+<div class="label">Sensitivity &nbsp; / &nbsp; Fixed expiry and zero resale value</div>
+<table><thead><tr><th>Scenario</th><th>NPV at 12%</th><th>Project IRR</th><th>Y4 coverage</th></tr></thead><tbody>
+<tr><td>Flat hourly rate</td><td>$28.70m</td><td>34.5%</td><td>2.68×</td></tr>
+<tr class="sum"><td>15% annual decline</td><td>$9.28m</td><td>20.6%</td><td>1.41×</td></tr>
+<tr><td>30% annual decline</td><td class="neg">−$6.51m</td><td>4.7%</td><td>0.51×</td></tr>
+<tr><td>15% decline, 90 days late, $115/MWh</td><td class="neg">−$0.09m</td><td>11.9%</td><td>1.34×</td></tr>
+</tbody></table>
+<p>In the 30% case, year-four cash falls $5.13m short of scheduled debt service. A lender would need a reserve, sponsor support or a contracted rate floor. The 15% case can also miss the hurdle when both the tariff and schedule go against the operator.</p>
+<div class="focus"><p><b>What would make me pass?</b> With on-time acceptance at $65/MWh, annual price erosion above 23.4% destroys the project's NPV at 12%. A 90-day slip cuts that tolerance to 16.6%. I would seek a minimum payment before committing capital.</p></div>
+<p class="note">NPV and IRR use the initial equipment outlay and year-end pre-debt cash. Coverage divides that cash by level annual principal and interest payments. It is a proxy for debt capacity. Depreciation expense has no cash effect in this pre-tax model. The four-year investment horizon is an assumption about economic life.</p>
+<div class="folio"><a href="https://shanlinnx0-boop.github.io/power-to-compute.html#model">Interactive financial model ↗</a><span>Independent research &nbsp; / &nbsp; 04 of 05</span></div></section>
+<section class="page">
+<div class="tag">05 &nbsp; / &nbsp; Public company evidence</div>
+<h2>When does capacity start earning?</h2>
+<p>For each operator I would track one group of GPUs from grid connection to the first paid invoice. Between those dates sit installation, networking, load tests and customer sign-off. Three disclosures show where the economics can diverge.</p>
+<h3>CoreWeave <small> &nbsp; / &nbsp; Contract start</small></h3>
+<p>Committed contracts generated 98% of Q3 2026 revenue. CoreWeave says these take-or-pay arrangements can start on a fixed date or upon delivery of capacity. [3] I would split contracted revenue by start condition before applying a delay haircut. A fixed payment obligation can insulate receipts from low customer usage.</p>
+<h3>Nebius <small> &nbsp; / &nbsp; Capacity still to come</small></h3>
+<p>In its Q3 2026 letter, Nebius moved some third-party capacity into the first half of 2027 while retaining the contracts. It expected 2026 revenue near the low end of its $3.0–3.4bn range and more than $7bn of annualized run-rate revenue in February. [4] The next check is how much delayed capacity begins billing and how much rent accrued in the meantime.</p>
+<h3>IREN <small> &nbsp; / &nbsp; Customer acceptance</small></h3>
+<p>IREN describes commissioning and customer acceptance as typical conditions for revenue to begin. In Q1 FY27 it reported Horizon 1 in service for Microsoft, while the timing for more than $4bn in contracted annualized revenue moved from year-end to January, with February possible. [5, 6] I would verify accepted tranches and service credits before assuming a full quarter of sales.</p>
+<div class="focus"><p><b>My next check.</b> Reconcile contracted capacity to accepted capacity, then to actual revenue and collections. If invoices start on a guaranteed date, or a supplier reimburses the full delay, I would reduce the timing penalty. I would compare new bids with the $4.90 starting hurdle after adjusting for contract length and equipment cost.</p></div>
+<div class="label">Sources &nbsp; / &nbsp; Click to open</div>
+<div class="refs">
+<a href="https://docs.nvidia.com/dgx/dgxb200-user-guide/dgxb200-user-guide.pdf#page=11">[1] NVIDIA · DGX B200 specifications</a>
+<a href="https://lambda.com/instances">[2] Lambda · 8-GPU on-demand pricing</a>
+<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm">[3] CoreWeave · Q3 2026 10-Q, MD&amp;A</a>
+<a href="https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf">[4] Nebius · Q3 2026 letter, guidance</a>
+<a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm">[5] IREN · FY26 10-K, acceptance terms</a>
+<a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm">[6] IREN · Q1 FY27 earnings release</a></div>
+<p class="note">Pricing reference [2] &nbsp; Lambda listed $7.69 per GPU-hour for its eight-GPU HGX B200 instance when checked. On-demand prices change. The $5.50 realized rate is a scenario input. A signed offer for equivalent capacity would carry more weight.</p>
+<p class="note">Independent, AI-assisted analysis for discussion. Company targets are forward-looking. The hypothetical project excludes taxes, working capital, refresh capex, pre-acceptance power, minimum utility charges and residual proceeds. No issuer-specific returns or securities recommendations are implied.</p>
+<div class="folio"><a href="https://shanlinnx0-boop.github.io/power-to-compute.html#model">Interactive financial model ↗</a><span>Independent research &nbsp; / &nbsp; 05 of 05</span></div></section>
+</article>
+<section id="model">
+<div class="tag">Interactive model &nbsp; / &nbsp; 1,024 GPUs</div>
+<h2>Test the economics</h2>
+<p>Choose a case or change the inputs. This calculator assumes a fixed expiry. The report above always shows the original scenarios.</p>
+<div class="tools"><button type="button" data-case="base">Reset to base</button><button type="button" data-case="delay">90 days late</button><button type="button" data-case="power">Power +$50</button><button type="button" data-case="both">Both shocks</button><button type="button" data-case="erosion">30% price decline</button></div>
+<form id="knobs"></form>
+<noscript>Enable JavaScript to change the assumptions. All reference calculations appear in the report above.</noscript>
+<div aria-live="polite" aria-atomic="true"><div class="stats">
+<div><strong id="cash"></strong><span>Year-one post-debt cash</span></div><div><strong id="delta"></strong><span>Cash change vs. base</span></div><div><strong id="npv"></strong><span>Project NPV at 12%</span></div>
+</div><p id="signal"></p></div>
+<table><thead><tr><th>USD m, except ratios</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4</th></tr></thead><tbody id="years"></tbody></table>
+<p class="note">Cash flows use 365-day years and full fixed costs from day one. There is no revenue or energy draw before acceptance. Rental rates decline once per calendar year. Each site uses the load curve in section 02. Debt funds 60% of equipment with four equal annual payments. The discount rate stays fixed as financing terms change.</p>
+<details><summary>Calculation notes</summary>
+<p>Available hours per GPU = 24 × (365 − delay days in year one). Revenue = available hours × 1,024 × billable share × hourly rate. Facility MWh = available hours × 1,024 × (0.55 + busy share × 1.00) × 1.25 ÷ 1,000.</p>
+<p>Annual loan payment = debt × interest rate ÷ [1 − (1 + interest rate)⁻⁴]. Project NPV subtracts upfront equipment cost from the present value of four years of pre-debt cash. The required starting rent makes this NPV zero.</p>
+</details></section>
+</main>
+<footer><a href="./#selected">← Selected research</a><a href="Power-to-Compute.pdf">Download report (PDF)</a><span>Shanlinn Xiao · 2026</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const inputs=[
+ ['delay','Acceptance delay',0,180,1,0,'',' days'],
+ ['tariff','Power per MWh',20,200,5,65,'$',''],
+ ['rent','Initial hourly rent',1,10,.05,5.5,'$',''],
+ ['decay','Annual rate decline',0,50,1,15,'','%'],
+ ['paid','Billable share',10,100,1,70,'','%'],
+ ['busy','Busy share',0,100,1,70,'','%'],
+ ['capex','Equipment per GPU',30000,90000,1000,55000,'$',''],
+ ['rate','Loan rate',1,20,.5,9,'','%']
+];
+const cases={base:{},delay:{delay:90},power:{tariff:115},both:{delay:90,tariff:115},erosion:{decay:30}};
+const fmt=(v,d=2)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=v=>(v<0?'−':'')+'$'+fmt(Math.abs(v)/1e6)+'m';
+for(const [id,label,min,max,step,val] of inputs){
+ $('knobs').insertAdjacentHTML('beforeend','<div><label for="'+id+'"><output id="'+id+'Out" for="'+id+'"></output>'+label+'</label><input id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" type="range" value="'+val+'"></div>');
+}
+function draw(){
+ const p={};
+ for(const [id,label,min,max,step,val,prefix,unit] of inputs){
+  p[id]=Number($(id).value);
+  $(id+'Out').textContent=prefix+fmt(p[id],id==='rent'?2:id==='rate'?1:0)+unit;
+ }
+ const k=p.capex*1024, i=p.rate/100, debt=k*.6*i/(1-(1+i)**-4);
+ let npv=-k,pvUnits=0;
+ const rows=[0,1,2,3].map(y=>{
+  const h=24*(365-(y===0?p.delay:0))*1024, df=1.12**(-1-y);
+  const units=h*(p.paid/100)*(1-p.decay/100)**y;
+  const revenue=units*p.rent, power=h*(.55+p.busy/100)*1.25*p.tariff/1000;
+  const cf=revenue-power-5632000;
+  npv+=cf*df;pvUnits+=units*df;
+  return [revenue,power,cf,debt,cf-debt,cf/debt];
+ });
+ const base=27992384-33792000*.09/(1-1.09**-4);
+ $('cash').textContent=money(rows[0][4]);
+ $('delta').textContent=money(rows[0][4]-base);
+ $('npv').textContent=money(npv);
+ const low=Math.min(...rows.map(r=>r[5]));
+ $('signal').textContent='To earn 12%, the starting rate must reach $'+fmt(p.rent-npv/pvUnits)+' per paid GPU-hour. Minimum annual cash coverage is '+fmt(low)+'×.'+(low<1?' The project needs additional cash to service debt in at least one year.':'');
+ $('years').innerHTML=['Revenue','Power cost','Pre-debt cash','Debt service','Post-debt cash','Coverage'].map((label,j)=>'<tr'+(j===4?' class="sum"':'')+'><td>'+label+'</td>'+rows.map(r=>'<td>'+(j===5?fmt(r[j])+'×':fmt(r[j]/1e6))+'</td>').join('')+'</tr>').join('');
+}
+$('knobs').addEventListener('input',draw);
+document.querySelectorAll('[data-case]').forEach(btn=>btn.addEventListener('click',()=>{
+ for(const [id,label,min,max,step,val] of inputs) $(id).value=cases[btn.dataset.case][id]??val;
+ draw();
+}));
+draw();
+</script></body></html>
